@@ -2,6 +2,9 @@ import { state } from "./state.js";
 import { dom } from "./dom.js";
 
 // Waveform visualization functions
+// Store previous bar heights for smooth interpolation
+let previousBarHeights = [];
+
 export function drawRecordingWaveform() {
   if (!state.analyser || !state.isRecording) return;
 
@@ -14,28 +17,53 @@ export function drawRecordingWaveform() {
     canvas.height = canvas.offsetHeight;
   }
 
-  state.analyser.getByteTimeDomainData(state.dataArray);
+  // Use frequency data for more responsive visualization
+  const frequencyData = new Uint8Array(state.analyser.frequencyBinCount);
+  state.analyser.getByteFrequencyData(frequencyData);
 
+  // Clear canvas
   ctx.fillStyle = "#f5f5f5";
   ctx.fillRect(0, 0, canvas.width, canvas.height);
 
-  const barWidth = 3;
+  const barWidth = 4;
   const barGap = 2;
+  const barRadius = 2;
   const maxBars = Math.floor(canvas.width / (barWidth + barGap));
-  const step = Math.floor(state.dataArray.length / maxBars);
+  const step = Math.floor(frequencyData.length / maxBars);
+
+  // Initialize previous heights if needed
+  if (previousBarHeights.length !== maxBars) {
+    previousBarHeights = new Array(maxBars).fill(2);
+  }
 
   ctx.fillStyle = "#4a90e2";
 
   for (let i = 0; i < maxBars; i++) {
-    const dataIndex = i * step;
-    // Convert byte data (0-255) to normalized value (-1 to 1)
-    const normalized = (state.dataArray[dataIndex] - 128) / 128;
-    const amplitude = Math.abs(normalized);
-    const barHeight = Math.max(2, amplitude * canvas.height * 0.8);
+    // Average the frequency data in this range
+    let sum = 0;
+    for (let j = 0; j < step; j++) {
+      sum += frequencyData[i * step + j] || 0;
+    }
+    const avg = sum / step;
+
+    // Normalize to 0-1 range and apply curve for better visual
+    const normalized = avg / 255;
+    const targetHeight = Math.max(4, normalized * canvas.height * 0.85);
+
+    // Smooth interpolation (ease towards target)
+    const smoothFactor = 0.3;
+    previousBarHeights[i] =
+      previousBarHeights[i] +
+      (targetHeight - previousBarHeights[i]) * smoothFactor;
+
+    const barHeight = previousBarHeights[i];
     const x = i * (barWidth + barGap);
     const y = (canvas.height - barHeight) / 2;
 
-    ctx.fillRect(x, y, barWidth, barHeight);
+    // Draw rounded bar
+    ctx.beginPath();
+    ctx.roundRect(x, y, barWidth, barHeight, barRadius);
+    ctx.fill();
   }
 
   state.animationFrameId = requestAnimationFrame(drawRecordingWaveform);
@@ -75,11 +103,14 @@ export function drawPlaybackWaveform(audioBuffer) {
     }
     const rms = Math.sqrt(sum / count);
 
-    const barHeight = Math.max(2, rms * canvas.height * 0.8);
+    const barHeight = Math.max(2, rms * canvas.height * 1.5); // Increased scale
     const x = i * (barWidth + barGap);
     const y = (canvas.height - barHeight) / 2;
+    const barRadius = 2;
 
-    ctx.fillRect(x, y, barWidth, barHeight);
+    ctx.beginPath();
+    ctx.roundRect(x, y, barWidth, barHeight, barRadius);
+    ctx.fill();
   }
 
   // Remove old click handler and add new one
@@ -152,9 +183,10 @@ export function drawWaveformProgress(progress) {
     }
     const rms = Math.sqrt(sum / count);
 
-    const barHeight = Math.max(2, rms * canvas.height * 0.8);
+    const barHeight = Math.max(2, rms * canvas.height * 1.5);
     const x = i * (barWidth + barGap);
     const y = (canvas.height - barHeight) / 2;
+    const barRadius = 2;
 
     // Use different color for played portion
     if (i <= progressBar) {
@@ -163,7 +195,9 @@ export function drawWaveformProgress(progress) {
       ctx.fillStyle = "#e5e5e5";
     }
 
-    ctx.fillRect(x, y, barWidth, barHeight);
+    ctx.beginPath();
+    ctx.roundRect(x, y, barWidth, barHeight, barRadius);
+    ctx.fill();
   }
 }
 
