@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Voicenotes</title>
+    <link rel="stylesheet" href="styles.css" />
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css"
+    />
+  </head>
+  <body>
+    <div class="app-container">
+      <!-- Mobile Title -->
+      <h1 class="mobile-title">App name</h1>
+
+      <!-- Header -->
+      <header class="header">
+        <div class="header-right">
+          <button class="icon-btn" id="addBtn" aria-label="Add Recording">
+            <i class="bi bi-plus-lg"></i>
+          </button>
+          <button class="icon-btn" id="calendarBtn" aria-label="Calendar">
+            <i class="bi bi-calendar3"></i>
+          </button>
+          <button class="icon-btn" id="settingsBtn" aria-label="Settings">
+            <i class="bi bi-gear"></i>
+          </button>
+        </div>
+      </header>
+
+      <!-- Main Content -->
+      <main class="main-content">
+        <!-- Search Bar -->
+        <div class="search-container">
+          <div class="search-pill">
+            <div class="search-main">
+              <i class="bi bi-search search-icon"></i>
+              <input
+                type="text"
+                id="searchInput"
+                placeholder="Search"
+                class="search-input"
+              />
+            </div>
+            <button class="ask-ai-btn" id="askAiBtn">
+              <i class="bi bi-stars"></i>
+              Ask AI
+            </button>
+          </div>
+        </div>
+
+        <!-- Filter Tabs -->
+        <div class="filter-tabs" id="filterTabs">
+          <button class="filter-chip active" data-filter="all">All</button>
+          <button class="filter-chip" data-filter="shared">Shared</button>
+          <button class="filter-chip" data-filter="starred">Starred</button>
+        </div>
+
+        <!-- Recordings List -->
+        <div class="recordings-container" id="recordingsContainer">
+          <!-- Recordings will be dynamically inserted here -->
+        </div>
+
+        <!-- Empty State -->
+        <div class="empty-state" id="emptyState">
+          <div class="record-button-container">
+            <button class="record-button" id="recordButton">
+              <i class="bi bi-mic-fill" style="font-size: 32px"></i>
+            </button>
+            <p class="record-hint">Tap to start recording</p>
+          </div>
+        </div>
+
+        <!-- Recording UI (shown during recording) -->
+        <div class="recording-ui" id="recordingUI" style="display: none">
+          <canvas id="waveformCanvas" class="waveform-canvas"></canvas>
+          <div class="recording-status" id="recordingStatus">
+            <span class="recording-indicator"></span>
+            <span id="recordingTime">00:00</span>
+          </div>
+          <button class="stop-recording-btn" id="stopRecordingBtn">
+            Stop Recording
+          </button>
+        </div>
+      </main>
+
+      <!-- Persistent Audio Player bubble -->
+      <div class="audio-player" id="audioPlayer" style="display: none">
+        <div class="player-chevron">
+          <i class="bi bi-chevron-up"></i>
+        </div>
+        <div class="player-content">
+          <div class="player-waveform-container">
+            <canvas id="playerWaveform" class="player-waveform"></canvas>
+            <div class="player-wave-overlay"></div>
+            <div class="player-controls">
+              <button class="player-play-btn" id="playerPlayBtn">
+                <i class="bi bi-play-fill play-icon"></i>
+                <i
+                  class="bi bi-pause-fill pause-icon"
+                  style="display: none"
+                ></i>
+              </button>
+              <span class="player-time" id="playerTime">02:18</span>
+            </div>
+          </div>
+          <button class="done-button" id="doneButton">
+            <i class="bi bi-check-lg done-button-check"></i>
+            <span>Done</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Hidden audio element for playback -->
+      <audio id="audioElement" style="display: none"></audio>
+    </div>
+
+    <script type="module" src="js/main.js"></script>
+  </body>
+</html>
