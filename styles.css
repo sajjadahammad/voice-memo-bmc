@@ -177,6 +177,19 @@ body {
 }
 
 /* Recordings Container */
+
+.record-button-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.record-hint {
+  text-align: center;
+  font-size: 14px;
+  color: var(--text-secondary);
+  margin-top: 12px;
+}
 .recordings-container {
   display: flex;
   flex-direction: column;
@@ -273,28 +286,69 @@ body {
   color: var(--text-primary);
 }
 
-/* Empty State */
-.empty-state {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: 20px;
-  padding: 60px 24px;
+/* Recording UI (during recording) */
+.recording-ui {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  padding: 24px;
+  background-color: var(--bg-primary);
+  z-index: 1000;
+  border-top: 1px solid var(--border-color);
 }
 
-.record-button {
-  width: 64px;
-  height: 64px;
-  background-color: #ff4b4b;
-  border: none;
-  border-radius: 50%;
+.recording-ui-inner {
+  display: flex;
+  align-items: stretch;
+  gap: 16px;
+  max-width: 1200px;
+  margin: 0 auto;
+  height: 120px;
+}
+
+.recording-waveform-container {
+  flex: 1;
+  background-color: var(--bg-secondary);
+  border-radius: 8px;
+  padding: 16px;
+  display: flex;
+  align-items: center;
+}
+
+.waveform-canvas {
+  width: 100%;
+  height: 60px;
+}
+
+.recording-time-container {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0 16px;
+  font-size: 24px;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.stop-recording-btn {
+  width: 120px;
+  background-color: var(--bg-secondary);
+  border: 1px solid var(--border-color);
+  border-radius: 8px;
+  color: var(--text-primary);
+  font-size: 14px;
+  font-weight: 600;
   cursor: pointer;
   display: flex;
   align-items: center;
   justify-content: center;
-  color: white;
-  box-shadow: 0 4px 12px rgba(255, 75, 75, 0.3);
+  padding: 16px;
+  transition: background-color 0.2s;
+}
+
+.stop-recording-btn:hover {
+  background-color: var(--border-color);
 }
 
 /* Audio Player */

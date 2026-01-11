@@ -73,16 +73,18 @@
           </div>
         </div>
 
-        <!-- Recording UI (shown during recording) -->
         <div class="recording-ui" id="recordingUI" style="display: none">
-          <canvas id="waveformCanvas" class="waveform-canvas"></canvas>
-          <div class="recording-status" id="recordingStatus">
-            <span class="recording-indicator"></span>
-            <span id="recordingTime">00:00</span>
+          <div class="recording-ui-inner">
+            <div class="recording-waveform-container">
+              <canvas id="waveformCanvas" class="waveform-canvas"></canvas>
+            </div>
+            <div class="recording-time-container">
+              <span id="recordingTime">00:00</span>
+            </div>
+            <button class="stop-recording-btn" id="stopRecordingBtn">
+              Stop Recording
+            </button>
           </div>
-          <button class="stop-recording-btn" id="stopRecordingBtn">
-            Stop Recording
-          </button>
         </div>
       </main>
 
