@@ -519,35 +519,18 @@ body {
 }
 
 .modal-container {
-  background-color: #323236;
+  background-color: #2b2b2f;
   width: 90%;
   max-width: 440px;
   border-radius: 12px;
   overflow: hidden;
-  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.4);
   padding: 24px;
   color: white;
 }
 
-.modal-header {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  margin-bottom: 24px;
-  color: #d1d1d1;
-}
-
-.modal-icon {
-  font-size: 20px;
-}
-
-.modal-origin {
-  font-size: 14px;
-  color: #a0a0a0;
-}
-
 .modal-body {
-  margin-bottom: 32px;
+  margin: 12px 0 32px;
 }
 
 .modal-body p {
@@ -577,7 +560,7 @@ body {
 }
 
 .confirm-btn {
-  background-color: #00d1ff;
+  background-color: #00e5ff;
   color: #000;
 }
 
