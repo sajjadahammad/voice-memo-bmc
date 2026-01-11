@@ -1,4 +1,5 @@
 import { initDOM, dom } from "./dom.js";
+import { state } from "./state.js";
 import { loadRecordings, handleSearch } from "./ui.js";
 import { toggleRecording } from "./recording.js";
 import { togglePlayback, closePlayer } from "./playback.js";

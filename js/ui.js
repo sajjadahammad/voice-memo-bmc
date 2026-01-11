@@ -2,41 +2,42 @@ import { state } from "./state.js";
 import { dom } from "./dom.js";
 import { getRecordings, saveRecordings, getRecordingById } from "./storage.js";
 import { formatTime, formatDate } from "./utils.js";
+import { showModal } from "./modal.js";
 
 // UI rendering and management
 export function loadRecordings() {
   const recordings = getRecordings();
-  const searchTerm = dom.searchInput.value.toLowerCase();
+  const searchTerm = dom.searchInput ? dom.searchInput.value.toLowerCase() : "";
 
-  let filteredRecordings = recordings;
+  // Get active filter from UI state to ensure sync
+  const activeTab = document.querySelector(".filter-chip.active");
+  const activeFilter = activeTab ? activeTab.dataset.filter : "all";
+
+  let filtered = recordings;
 
   // Apply tab filter
-  if (state.activeFilter === "starred") {
-    filteredRecordings = recordings.filter((rec) => rec.isStarred);
-  } else if (state.activeFilter === "shared") {
-    filteredRecordings = recordings.filter((rec) => rec.isShared);
+  if (activeFilter === "starred") {
+    filtered = recordings.filter((rec) => rec.isStarred === true);
+  } else if (activeFilter === "shared") {
+    filtered = recordings.filter((rec) => rec.isShared === true);
   }
 
   // Apply search filter
   if (searchTerm) {
-    filteredRecordings = filteredRecordings.filter((rec) =>
+    filtered = filtered.filter((rec) =>
       rec.title.toLowerCase().includes(searchTerm)
     );
   }
 
-  if (filteredRecordings.length === 0 && !searchTerm) {
+  // Update UI
+  if (filtered.length === 0 && !searchTerm) {
     dom.emptyState.style.display = "flex";
     dom.recordingsContainer.innerHTML = "";
+    dom.recordingsContainer.style.display = "none";
   } else {
     dom.emptyState.style.display = "none";
-    displayRecordings(filteredRecordings);
-  }
-
-  // Ensure recordings container is visible when there are recordings
-  if (filteredRecordings.length > 0 || searchTerm) {
     dom.recordingsContainer.style.display = "flex";
-  } else {
-    dom.recordingsContainer.style.display = "none";
+    displayRecordings(filtered);
   }
 }
 
@@ -196,8 +197,6 @@ export function updateRecordingProgress(id, current, duration) {
     playIcon.className = "bi bi-play-fill play-icon-small";
   }
 }
-
-import { showModal } from "./modal.js";
 
 // Inside showRecordingMenu function:
 async function showRecordingMenu(id) {
