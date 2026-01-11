@@ -59,9 +59,7 @@ function createRecordingItem(recording) {
   const durationStr = formatTime(recording.duration);
 
   item.innerHTML = `
-        <div class="recording-date">${dateInfo.dateStr} · ${
-    dateInfo.timeStr
-  }</div>
+        <div class="recording-date">${durationStr}</div>
         <div class="recording-title">${recording.title}</div>
         <div class="recording-controls">
             <button class="recording-play-btn-pill" data-id="${recording.id}">
@@ -83,15 +81,10 @@ function createRecordingItem(recording) {
                         : "bi-star"
                     }"></i>
                 </button>
-                <button class="action-btn" title="Transcript" data-action="transcript" data-id="${
+                <button class="action-btn download-btn" title="Download" data-id="${
                   recording.id
                 }">
-                    <i class="bi bi-file-text"></i>
-                </button>
-                <button class="action-btn" title="Edit" data-action="edit" data-id="${
-                  recording.id
-                }">
-                    <i class="bi bi-pencil-square"></i>
+                    <i class="bi bi-download"></i>
                 </button>
                 <button class="action-btn share-btn" title="${
                   recording.isShared ? "Shared" : "Share"
@@ -149,6 +142,12 @@ function createRecordingItem(recording) {
     toggleShare(recording.id);
   });
 
+  const downloadBtn = item.querySelector(".download-btn");
+  downloadBtn.addEventListener("click", (e) => {
+    e.stopPropagation();
+    downloadRecording(recording.id);
+  });
+
   return item;
 }
 
@@ -169,9 +168,6 @@ export function toggleShare(id) {
     recording.isShared = !recording.isShared;
     saveRecordings(recordings);
     loadRecordings();
-
-    // Also trigger download as before
-    downloadRecording(id);
   }
 }
 

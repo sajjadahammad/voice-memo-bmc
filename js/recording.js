@@ -148,8 +148,8 @@ async function saveRecording() {
   const blob = new Blob(state.audioChunks, { type: "audio/webm" });
   const audioUrl = URL.createObjectURL(blob);
 
-  // Get audio duration
-  const duration = await getAudioDuration(audioUrl);
+  // Get audio duration from tracked state (more reliable than audio metadata)
+  const duration = state.currentRecordingDuration || 0;
 
   // Create recording object
   const reader = new FileReader();
