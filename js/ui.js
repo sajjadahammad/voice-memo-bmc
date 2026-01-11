@@ -9,8 +9,17 @@ export function loadRecordings() {
   const searchTerm = dom.searchInput.value.toLowerCase();
 
   let filteredRecordings = recordings;
+
+  // Apply tab filter
+  if (state.activeFilter === "starred") {
+    filteredRecordings = recordings.filter((rec) => rec.isStarred);
+  } else if (state.activeFilter === "shared") {
+    filteredRecordings = recordings.filter((rec) => rec.isShared);
+  }
+
+  // Apply search filter
   if (searchTerm) {
-    filteredRecordings = recordings.filter((rec) =>
+    filteredRecordings = filteredRecordings.filter((rec) =>
       rec.title.toLowerCase().includes(searchTerm)
     );
   }
@@ -49,7 +58,9 @@ function createRecordingItem(recording) {
   const durationStr = formatTime(recording.duration);
 
   item.innerHTML = `
-        <div class="recording-date">${dateInfo.dateStr} · ${dateInfo.timeStr}</div>
+        <div class="recording-date">${dateInfo.dateStr} · ${
+    dateInfo.timeStr
+  }</div>
         <div class="recording-title">${recording.title}</div>
         <div class="recording-controls">
             <button class="recording-play-btn-pill" data-id="${recording.id}">
@@ -62,21 +73,47 @@ function createRecordingItem(recording) {
                 </div>
             </div>
             <div class="recording-actions">
-                <button class="action-btn" title="Transcript" data-action="transcript" data-id="${recording.id}">
+                <button class="action-btn star-btn" title="${
+                  recording.isStarred ? "Unstar" : "Star"
+                }" data-id="${recording.id}">
+                    <i class="bi ${
+                      recording.isStarred
+                        ? "bi-star-fill text-warning"
+                        : "bi-star"
+                    }"></i>
+                </button>
+                <button class="action-btn" title="Transcript" data-action="transcript" data-id="${
+                  recording.id
+                }">
                     <i class="bi bi-file-text"></i>
                 </button>
-                <button class="action-btn" title="Edit" data-action="edit" data-id="${recording.id}">
+                <button class="action-btn" title="Edit" data-action="edit" data-id="${
+                  recording.id
+                }">
                     <i class="bi bi-pencil-square"></i>
                 </button>
-                <button class="action-btn" title="Share" data-action="share" data-id="${recording.id}">
-                    <i class="bi bi-send"></i>
+                <button class="action-btn share-btn" title="${
+                  recording.isShared ? "Shared" : "Share"
+                }" data-action="share" data-id="${recording.id}">
+                    <i class="bi bi-send${
+                      recording.isShared ? "-fill text-success" : ""
+                    }"></i>
                 </button>
-                <button class="action-btn" title="More options" data-action="more" data-id="${recording.id}">
+                <button class="action-btn" title="More options" data-action="more" data-id="${
+                  recording.id
+                }">
                     <i class="bi bi-three-dots"></i>
                 </button>
             </div>
         </div>
     `;
+
+  // Add event listeners
+  const starBtn = item.querySelector(".star-btn");
+  starBtn.addEventListener("click", (e) => {
+    e.stopPropagation();
+    toggleStar(recording.id);
+  });
 
   // Add event listeners
   const playBtn = item.querySelector(".recording-play-btn-pill");
@@ -105,13 +142,36 @@ function createRecordingItem(recording) {
     showRecordingMenu(recording.id);
   });
 
-  const shareBtn = item.querySelector('[data-action="share"]');
+  const shareBtn = item.querySelector(".share-btn");
   shareBtn.addEventListener("click", (e) => {
     e.stopPropagation();
-    downloadRecording(recording.id);
+    toggleShare(recording.id);
   });
 
   return item;
+}
+
+export function toggleStar(id) {
+  const recordings = getRecordings();
+  const recording = recordings.find((r) => r.id === id);
+  if (recording) {
+    recording.isStarred = !recording.isStarred;
+    saveRecordings(recordings);
+    loadRecordings();
+  }
+}
+
+export function toggleShare(id) {
+  const recordings = getRecordings();
+  const recording = recordings.find((r) => r.id === id);
+  if (recording) {
+    recording.isShared = !recording.isShared;
+    saveRecordings(recordings);
+    loadRecordings();
+
+    // Also trigger download as before
+    downloadRecording(id);
+  }
 }
 
 export function updateRecordingProgress(id, current, duration) {
@@ -137,13 +197,21 @@ export function updateRecordingProgress(id, current, duration) {
   }
 }
 
-function showRecordingMenu(id) {
+import { showModal } from "./modal.js";
+
+// Inside showRecordingMenu function:
+async function showRecordingMenu(id) {
   const recording = getRecordingById(id);
 
   if (!recording) return;
 
-  const action = confirm("Delete this recording?");
-  if (action) {
+  const confirmed = await showModal({
+    message: "Delete this recording?",
+    confirmText: "OK",
+    cancelText: "Cancel",
+  });
+
+  if (confirmed) {
     deleteRecording(id);
   }
 }

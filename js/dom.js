@@ -12,12 +12,15 @@ export const dom = {
   playerPlayBtn: null,
   playerTime: null,
   doneButton: null,
-  playerToggle: null,
   audioElement: null,
   searchInput: null,
   addBtn: null,
   filterTabs: null,
   stopRecordingBtn: null,
+  modalOverlay: null,
+  modalMessage: null,
+  modalConfirmBtn: null,
+  modalCancelBtn: null,
 };
 
 // Initialize DOM references
@@ -39,4 +42,8 @@ export function initDOM() {
   dom.addBtn = document.getElementById("addBtn");
   dom.filterTabs = document.getElementById("filterTabs");
   dom.stopRecordingBtn = document.getElementById("stopRecordingBtn");
+  dom.modalOverlay = document.getElementById("modalOverlay");
+  dom.modalMessage = document.getElementById("modalMessage");
+  dom.modalConfirmBtn = document.getElementById("modalConfirmBtn");
+  dom.modalCancelBtn = document.getElementById("modalCancelBtn");
 }

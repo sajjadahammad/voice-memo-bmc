@@ -11,6 +11,14 @@
   --shadow-sm: 0 4px 12px rgba(0, 0, 0, 0.05);
 }
 
+.text-warning {
+  color: #ffc107 !important;
+}
+
+.text-success {
+  color: #28a745 !important;
+}
+
 * {
   margin: 0;
   padding: 0;
@@ -31,7 +39,15 @@ body {
   margin: 0 auto;
   background-color: var(--bg-primary);
   min-height: 100vh;
-  padding-bottom: 120px;
+  padding-bottom: 20px;
+  display: flex;
+  flex-direction: column;
+}
+
+.main-content {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
 }
 
 /* Header Styles */
@@ -178,12 +194,6 @@ body {
 
 /* Recordings Container */
 
-.record-button-container {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-}
-
 .record-hint {
   text-align: center;
   font-size: 14px;
@@ -284,6 +294,40 @@ body {
   width: 36px;
   height: 36px;
   color: var(--text-primary);
+}
+
+/* Empty State */
+.empty-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 80px 24px;
+  flex: 1;
+}
+
+.record-button {
+  width: 80px;
+  height: 80px;
+  background-color: #ff4b4b;
+  border: none;
+  border-radius: 50%;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: white;
+  box-shadow: 0 4px 12px rgba(255, 75, 75, 0.3);
+  margin-bottom: 20px;
+  transition: transform 0.2s;
+}
+
+.record-button:hover {
+  transform: scale(1.05);
+}
+
+.record-button i {
+  font-size: 36px;
 }
 
 /* Recording UI (during recording) */
@@ -457,4 +501,87 @@ body {
 
 .hidden {
   display: none !important;
+}
+
+/* Custom Modal Styles */
+.modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(0, 0, 0, 0.5);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 2000;
+  backdrop-filter: blur(2px);
+}
+
+.modal-container {
+  background-color: #323236;
+  width: 90%;
+  max-width: 440px;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+  padding: 24px;
+  color: white;
+}
+
+.modal-header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 24px;
+  color: #d1d1d1;
+}
+
+.modal-icon {
+  font-size: 20px;
+}
+
+.modal-origin {
+  font-size: 14px;
+  color: #a0a0a0;
+}
+
+.modal-body {
+  margin-bottom: 32px;
+}
+
+.modal-body p {
+  font-size: 18px;
+  font-weight: 500;
+}
+
+.modal-footer {
+  display: flex;
+  justify-content: flex-end;
+  gap: 12px;
+}
+
+.modal-btn {
+  padding: 12px 24px;
+  border: none;
+  border-radius: 8px;
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+  min-width: 100px;
+  transition: opacity 0.2s;
+}
+
+.modal-btn:hover {
+  opacity: 0.9;
+}
+
+.confirm-btn {
+  background-color: #00d1ff;
+  color: #000;
+}
+
+.cancel-btn {
+  background-color: #3e3e42;
+  color: white;
 }
